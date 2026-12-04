@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>G. Rohith | Software Engineer – DevOps</title>
+<meta name="description" content="G. Rohith, Software Engineer (DevOps): cloud, machine learning, and full-stack projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f8fb;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --muted: #55607a;
+    --border: #e2e6ef;
+    --accent: #2563eb;
+    --accent-2: #0ea5e9;
+    --chip-bg: #eef3ff;
+    --chip-text: #1e40af;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0b1020;
+      --surface: #131a2e;
+      --text: #e6ebf5;
+      --muted: #97a3bd;
+      --border: #22304f;
+      --accent: #60a5fa;
+      --accent-2: #38bdf8;
+      --chip-bg: #1b2747;
+      --chip-text: #bfdbfe;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b1020;
+    --surface: #131a2e;
+    --text: #e6ebf5;
+    --muted: #97a3bd;
+    --border: #22304f;
+    --accent: #60a5fa;
+    --accent-2: #38bdf8;
+    --chip-bg: #1b2747;
+    --chip-text: #bfdbfe;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body {
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .container { width: min(1040px, 92%); margin: 0 auto; }
+  section { padding: 72px 0; }
+  h2 {
+    font-size: 1.6rem; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 28px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  h3 { font-size: 1.05rem; font-weight: 700; }
+  .muted { color: var(--muted); }
+  .mono { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-size: 0.85rem; }
+
+  /* Header */
+  header.site {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  header.site .container { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+  .brand { font-weight: 800; color: var(--text); }
+  .brand span { color: var(--accent); }
+  nav a { color: var(--muted); margin-left: 22px; font-size: 0.92rem; font-weight: 500; }
+  nav a:hover { color: var(--text); text-decoration: none; }
+
+  /* Hero */
+  .hero { padding: 96px 0 72px; }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  .hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; margin: 12px 0 16px; }
+  .hero h1 span { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p.lead { max-width: 640px; color: var(--muted); font-size: 1.1rem; }
+  .contact-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .btn {
+    display: inline-flex; align-items: center; padding: 10px 18px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 600; font-size: 0.92rem;
+  }
+  .btn:hover { border-color: var(--accent); text-decoration: none; color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover { color: #fff; opacity: 0.92; }
+
+  /* Cards */
+  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .card .meta { color: var(--muted); font-size: 0.88rem; margin: 4px 0 12px; }
+  .card ul { padding-left: 18px; color: var(--muted); }
+  .card ul li { margin-bottom: 6px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .chip { background: var(--chip-bg); color: var(--chip-text); padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 500; }
+
+  /* Timeline */
+  .timeline { display: grid; gap: 20px; }
+  .timeline .card { position: relative; }
+
+  /* Skills */
+  .skills-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .skill-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+  .skill-box h3 { margin-bottom: 10px; color: var(--accent); font-size: 0.95rem; }
+
+  /* Certs & education */
+  ul.plain { list-style: none; display: grid; gap: 12px; }
+  ul.plain li { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; }
+
+  footer { border-top: 1px solid var(--border); padding: 32px 0; color: var(--muted); font-size: 0.9rem; }
+  footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+  @media (max-width: 640px) {
+    nav a { margin-left: 14px; font-size: 0.85rem; }
+    section { padding: 56px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="container">
+    <a class="brand" href="#top">G.<span>Rohith</span></a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow">Software Engineer · DevOps</div>
+      <h1>Hi, I'm <span>G. Rohith</span>.</h1>
+      <p class="lead">I build and deploy reliable cloud systems and applications, from AWS infrastructure and full-stack APIs to machine learning models served in production.</p>
+      <div class="contact-row">
+        <a class="btn primary" href="mailto:ghantarohith8@gmail.com">Get in touch</a>
+        <a class="btn" href="https://www.linkedin.com/in/ghanta-rohith-559804207/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <h2>About</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Who I am</h3>
+          <p class="muted" style="margin-top:10px">A DevOps-focused software engineer with hands-on experience in AWS cloud migration, deployment workflows, and machine learning. I enjoy turning messy requirements into systems that are scalable, secure, and easy to maintain.</p>
+        </div>
+        <div class="card">
+          <h3>Education</h3>
+          <p class="meta" style="margin-top:10px">B.Tech in Information Technology</p>
+          <p class="muted">Dhankeula Institute of Engineering and Technology</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container">
+      <h2>Experience</h2>
+      <div class="timeline">
+
+        <article class="card">
+          <h3>AWS Cloud Intern</h3>
+          <div class="meta">F13 Technologies · Delhi, India · Mar 2024 – Jun 2024</div>
+          <ul>
+            <li>Supported migration of enterprise-scale systems to AWS, improving scalability and reliability.</li>
+            <li>Assisted in deploying a content recommendation workflow, gaining exposure to ML model hosting concepts.</li>
+            <li>Used Amazon SageMaker, EC2, S3, and DynamoDB for data storage, compute, and ML experimentation.</li>
+            <li>Designed and deployed a cloud-based HRMS with secure authentication and role-based access.</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">AWS</span><span class="chip">SageMaker</span><span class="chip">EC2</span><span class="chip">S3</span><span class="chip">DynamoDB</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Full Stack Developer Intern</h3>
+          <div class="meta">IIDT · Remote · Jan 2024 – May 2024</div>
+          <ul>
+            <li>Built and deployed full-stack applications with REST APIs and database integration.</li>
+            <li>Improved application performance and reliability through debugging and optimization.</li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <h2>Projects</h2>
+      <div class="grid">
+
+        <article class="card">
+          <h3>Fraudulent URL Detection using Machine Learning</h3>
+          <div class="meta">Team Lead · Jan 2024 – May 2024</div>
+          <ul>
+            <li>Built an end-to-end phishing URL classifier using Random Forest and Logistic Regression, reaching about 94% accuracy.</li>
+            <li>Engineered features from 10k+ URL records to improve precision and recall.</li>
+            <li>Reduced false positives by about 18% using accuracy, precision, recall, and F1-score evaluation.</li>
+            <li>Deployed the model behind a Flask REST API for real-time predictions.</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">Python</span><span class="chip">Scikit-learn</span><span class="chip">Flask</span><span class="chip">Pandas</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>GenAI Chatbot using LLMs</h3>
+          <div class="meta">Personal Project · 2025</div>
+          <ul>
+            <li>Built a GenAI chatbot on an LLM API (OpenAI / HuggingFace) for conversational Q&amp;A.</li>
+            <li>Applied prompt engineering and context handling to improve response relevance.</li>
+            <li>Integrated the chatbot into a Python + Flask app with API-based inference.</li>
+            <li>Designed the system to extend to RAG with a vector database.</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">LLM APIs</span><span class="chip">Prompt Engineering</span><span class="chip">Flask</span><span class="chip">RAG</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <h2>Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>Languages</h3>
+          <div class="chips"><span class="chip">Python</span><span class="chip">Java</span><span class="chip">C/C++</span><span class="chip">JavaScript</span></div>
+        </div>
+        <div class="skill-box">
+          <h3>Cloud &amp; MLOps</h3>
+          <div class="chips"><span class="chip">AWS S3</span><span class="chip">EC2</span><span class="chip">SageMaker</span><span class="chip">DynamoDB</span><span class="chip">Model Deployment</span></div>
+        </div>
+        <div class="skill-box">
+          <h3>Machine Learning</h3>
+          <div class="chips"><span class="chip">Supervised Learning</span><span class="chip">Feature Engineering</span><span class="chip">Model Evaluation</span><span class="chip">Scikit-learn</span><span class="chip">NumPy</span><span class="chip">Pandas</span></div>
+        </div>
+        <div class="skill-box">
+          <h3>GenAI / NLP</h3>
+          <div class="chips"><span class="chip">Prompt Engineering</span><span class="chip">LLM APIs</span><span class="chip">Text Classification</span><span class="chip">NLP Basics</span></div>
+        </div>
+        <div class="skill-box">
+          <h3>Web &amp; Databases</h3>
+          <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Node.js</span><span class="chip">Flask</span><span class="chip">MySQL</span><span class="chip">MongoDB</span></div>
+        </div>
+        <div class="skill-box">
+          <h3>Tools</h3>
+          <div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span></div>
+        </div>
+      </div>
+
+      <h2 style="margin-top:56px">Certifications</h2>
+      <ul class="plain">
+        <li><strong>Microsoft Azure IoT Fundamentals (AZ-220)</strong></li>
+        <li><strong>Python &amp; Java</strong> · HackerRank</li>
+        <li><strong>Software Development</strong> · Coursera</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <h2>Contact</h2>
+      <div class="card" style="max-width:640px">
+        <p class="muted">I'm open to DevOps, cloud, and software engineering opportunities. Let's connect.</p>
+        <div class="contact-row">
+          <a class="btn primary" href="mailto:ghantarohith8@gmail.com">ghantarohith8@gmail.com</a>
+          <a class="btn" href="https://www.linkedin.com/in/ghanta-rohith-559804207/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <span>© <span id="year"></span> G. Rohith</span>
+    <span>Built with HTML, CSS and a little JavaScript</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
